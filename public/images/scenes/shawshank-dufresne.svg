@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="stormSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050a16" />
+      <stop offset="55%" stop-color="#0d1729" />
+      <stop offset="100%" stop-color="#03050a" />
+    </linearGradient>
+    <linearGradient id="hopeRay" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.03" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#stormSky)" />
+  <!-- Golden shaft of hope breaking through storm clouds -->
+  <polygon points="730,0 870,0 1080,900 520,900" fill="url(#hopeRay)" />
+  <polygon points="775,0 825,0 915,900 685,900" fill="url(#hopeRay)" opacity="0.55" />
+  <!-- Rain streaks -->
+  <g stroke="#93c5fd" stroke-opacity="0.18" stroke-width="1.2">
+    <line x1="180" y1="40" x2="155" y2="190" />
+    <line x1="340" y1="120" x2="315" y2="270" />
+    <line x1="510" y1="80" x2="485" y2="240" />
+    <line x1="650" y1="210" x2="625" y2="360" />
+    <line x1="940" y1="140" x2="915" y2="300" />
+    <line x1="1120" y1="70" x2="1095" y2="230" />
+    <line x1="1290" y1="190" x2="1265" y2="350" />
+    <line x1="1420" y1="90" x2="1395" y2="250" />
+    <line x1="250" y1="420" x2="225" y2="580" />
+    <line x1="1330" y1="450" x2="1305" y2="610" />
+  </g>
+  <!-- Horizon terrain -->
+  <path d="M0 785 Q420 755 800 775 Q1180 795 1600 765 L1600 900 L0 900 Z" fill="#03050a" />
+  <!-- Lone hopeful silhouette with arms raised toward the light -->
+  <g fill="#04070e">
+    <circle cx="800" cy="600" r="19" />
+    <path d="M783 622 L817 622 L826 740 L812 850 L799 850 L800 748 L788 850 L775 850 L774 740 Z" />
+    <path d="M784 628 L735 552 L746 544 L792 615 Z" />
+    <path d="M816 628 L865 552 L854 544 L808 615 Z" />
+  </g>
+</svg>
+
