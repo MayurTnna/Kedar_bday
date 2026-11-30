@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { Music2, PenTool, RotateCcw } from "lucide-react";
 import {
@@ -11,6 +10,7 @@ import {
 } from "@/config/experience";
 import { audioEngine } from "@/lib/audioEngine";
 import { useAudioState } from "@/hooks/useAudioState";
+import { withBasePath } from "@/lib/assetPath";
 
 interface FinaleSectionProps {
   onReplay: () => void;
@@ -86,12 +86,11 @@ export function FinaleSection({ onReplay }: FinaleSectionProps) {
     >
       {/* Subtle lingering cinematic mountain photograph background */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <Image
-          src={EXPERIENCE_META.photo.src}
+        <img
+          suppressHydrationWarning
+          src={withBasePath(EXPERIENCE_META.photo.src)}
           alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-[50%_28%] opacity-[0.13] blur-[2px]"
+          className="h-full w-full object-cover object-[50%_28%] opacity-[0.13] blur-[2px]"
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(3,5,10,0.68)_0%,_#03050a_78%)]" />
       </div>

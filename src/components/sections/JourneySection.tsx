@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { EXPERIENCE_META, FRANCE_JOURNEY_CONFIG } from "@/config/experience";
 import { ChapterShell } from "@/components/ui/ChapterShell";
+import { withBasePath } from "@/lib/assetPath";
 
 export function JourneySection() {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -50,13 +50,11 @@ export function JourneySection() {
               style={{ y: imageY, scale: imageScale }}
               className="relative h-full w-full"
             >
-              <Image
-                src={EXPERIENCE_META.photo.src}
+              <img
+                suppressHydrationWarning
+                src={withBasePath(EXPERIENCE_META.photo.src)}
                 alt={EXPERIENCE_META.photo.alt}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1024px"
-                className="object-cover object-[50%_28%]"
+                className="h-full w-full object-cover object-[50%_28%]"
               />
             </motion.div>
 
