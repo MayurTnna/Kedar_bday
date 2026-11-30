@@ -9,6 +9,7 @@ import {
   MOVIE_INSPIRATIONS,
 } from "@/config/experience";
 import { audioEngine } from "@/lib/audioEngine";
+import { withBasePath } from "@/lib/assetPath";
 
 interface OpeningSectionProps {
   onEnterExperience: () => void;
@@ -137,7 +138,7 @@ export function OpeningSection({
                 className="absolute inset-0"
               >
                 <img
-                  src={currentHero.sceneImage}
+                  src={withBasePath(currentHero.sceneImage)}
                   alt=""
                   className="h-full w-full object-cover object-center"
                 />

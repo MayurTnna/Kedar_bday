@@ -5,6 +5,7 @@ import {
   type AudioChapterKey,
   type AudioTrackConfig,
 } from "@/config/experience";
+import { withBasePath } from "@/lib/assetPath";
 
 interface DeckState {
   el: HTMLAudioElement;
@@ -94,7 +95,7 @@ class CinematicAudioEngine {
     let deck = this.decks.get(key);
     if (!deck) {
       const cfg = this.getTrackConfig(key);
-      const el = new Audio(cfg.src);
+      const el = new Audio(withBasePath(cfg.src));
       el.loop = false;
       el.preload = "auto";
       el.volume = 0;

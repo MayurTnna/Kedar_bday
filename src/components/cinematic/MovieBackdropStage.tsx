@@ -8,6 +8,7 @@ import {
   type ChapterId,
   type MovieInspiration,
 } from "@/config/experience";
+import { withBasePath } from "@/lib/assetPath";
 
 interface MovieBackdropStageProps {
   activeChapter: ChapterId;
@@ -170,7 +171,7 @@ export function MovieBackdropStage({
               className="absolute inset-0"
             >
               <img
-                src={activeMovie.sceneImage}
+                src={withBasePath(activeMovie.sceneImage)}
                 alt=""
                 className={
                   activeMovie.id === "godfather"

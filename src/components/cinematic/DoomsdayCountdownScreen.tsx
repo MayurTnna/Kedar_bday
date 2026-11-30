@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Volume2 } from "lucide-react";
 import { COUNTDOWN_SETTINGS, COUNTDOWN_TARGET_ISO } from "@/config/countdown";
+import { withBasePath } from "@/lib/assetPath";
 
 interface DoomsdayCountdownScreenProps {
   onComplete: () => void;
@@ -92,7 +93,7 @@ export function DoomsdayCountdownScreen({
   };
 
   useEffect(() => {
-    const audio = new Audio(COUNTDOWN_SETTINGS.tickAudioSrc);
+    const audio = new Audio(withBasePath(COUNTDOWN_SETTINGS.tickAudioSrc));
     audio.loop = true;
     audio.preload = "auto";
     audio.volume = 1.0;
@@ -165,7 +166,7 @@ export function DoomsdayCountdownScreen({
     >
       {/* Fullscreen Doomsday Backdrop Image */}
       <img
-        src={COUNTDOWN_SETTINGS.backgroundImage}
+        src={withBasePath(COUNTDOWN_SETTINGS.backgroundImage)}
         alt=""
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[60%_0%] md:object-[50%_6%]"
       />
