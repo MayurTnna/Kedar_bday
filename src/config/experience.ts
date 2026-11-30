@@ -18,7 +18,8 @@ export interface MovieInspiration {
     | "dune"
     | "panther"
     | "shawshank"
-    | "prestige";
+    | "prestige"
+    | "rapjazz";
 }
 
 export type ChapterId =
@@ -29,6 +30,7 @@ export type ChapterId =
   | "family"
   | "destiny"
   | "constant"
+  | "rhythm"
   | "journey"
   | "finale";
 
@@ -50,10 +52,13 @@ export type AudioChapterKey =
   | "intelligence"
   | "guardian"
   | "family"
+  | "captain"
   | "destiny"
   | "constant"
+  | "rhythm"
   | "journey"
-  | "finale";
+  | "finale"
+  | "finale-perfect";
 
 export interface AudioTrackConfig {
   key: AudioChapterKey;
@@ -102,6 +107,12 @@ export const FRANCE_JOURNEY_CONFIG = {
   exploreLine: "Go explore the world, Kedar.\nThere is so much waiting for you.",
   closingDistanceLine:
     "Distance may change the geography of our lives.\nBut it will never change the place you hold in mine.",
+  neverImaginedLine:
+    "To be completely honest, I never imagined a single day in my life without you around. Letting you go won't be easy—not even a little.",
+  winAndWishesLine:
+    "Yet at the end of the day, seeing you win is all I have ever wanted. May every single dream and wish of yours be fulfilled.",
+  endlessThanksLine:
+    "Thank you—so deeply, endlessly—for making everything possible.",
 } as const;
 
 export const MOVIE_INSPIRATIONS: MovieInspiration[] = [
@@ -146,13 +157,13 @@ export const MOVIE_INSPIRATIONS: MovieInspiration[] = [
     chapterId: "intelligence",
     accentHex: "#f59e0b",
     motifLabel: "Astral Geometry",
-    sceneImage: "/images/scenes/doctor-strange.svg",
+    sceneImage: "/images/scenes/doctor-strange.jpg",
     titleStyle: "strange",
   },
   {
     id: "dark-knight",
     title: "THE DARK KNIGHT",
-    character: "Bruce Wayne",
+    character: "Bruce Wayne · Chaos & Fear",
     qualities: ["Protection", "Responsibility", "Courage", "Silent Presence"],
     chapterId: "guardian",
     accentHex: "#94a3b8",
@@ -225,6 +236,17 @@ export const MOVIE_INSPIRATIONS: MovieInspiration[] = [
     motifLabel: "Sovereign Grace",
     sceneImage: "/images/scenes/black-panther-tchalla.jpg",
     titleStyle: "panther",
+  },
+  {
+    id: "rap-jazz",
+    title: "THE GROOVE",
+    character: "West-Coast Jazz & Hip-Hop",
+    qualities: ["Rhythm", "Free Spirit", "Effortless Cool", "Pure Energy"],
+    chapterId: "rhythm",
+    accentHex: "#34d399",
+    motifLabel: "Midnight Vinyl",
+    sceneImage: "/images/scenes/rap-jazz-vibe.jpg",
+    titleStyle: "rapjazz",
   },
 ];
 
@@ -305,6 +327,17 @@ export const CHAPTERS: ChapterConfig[] = [
     accentColor: "#f59e0b",
     bgTone: "#06060d",
     audioTrackKey: "constant",
+  },
+  {
+    id: "rhythm",
+    indexLabel: "06B",
+    shortTitle: "The Groove",
+    fullTitle: "The Rhythm & One Birthday Wish",
+    subtitle: "Hip-Hop, Jazz & Staying Unstoppable",
+    movies: ["West-Coast Rap & Jazz"],
+    accentColor: "#34d399",
+    bgTone: "#040d0c",
+    audioTrackKey: "rhythm",
   },
   {
     id: "journey",
@@ -453,10 +486,23 @@ export const CHAPTER_CONTENT = {
       },
     ],
   },
+  rhythm: {
+    eyebrow: "Interlude · Rhythm, Rap & Jazz",
+    headline: "So what we get hyped. So what we laugh loud.\nWe're living young, wild, and free—just keep the smoke out of the story.",
+    body: "You've always loved the raw flow of rap, the smooth soul of jazz, and that effortless laid-back energy you bring into every room.",
+    giftTitle: "The One Birthday Gift I Want From You",
+    giftMessage:
+      "You've given me more support than I can ever repay. This year, give me just one gift back: leave the smoking behind for good. I want you healthy, sharp, and breathing clear for every verse, every trip, and every decade ahead.",
+    tags: ["West-Coast Groove", "Jazz & Brass", "Clear Lungs · Full Volume"],
+  },
   finale: {
+    dedicationIntroLine1: "I never ever got the chance to dedicate this song to anyone...",
+    dedicationIntroLine2: "But even God told me this song is only made for one person—",
+    dedicationName: "Kedar",
     title: "Happy Birthday, Kedar.",
     paragraphs: [
       "To the person who became family without ever needing to share my surname.",
+      "Thank you for being my Krishna to a Sudama like me—I will never, ever forget the debts of your kindness, your loyalty, and your heart.",
       "Thank you for every little thing.\nFor showing up.\nFor believing.\nFor helping.\nFor making difficult days a little easier.",
       "I don't know what destiny had planned when it made our paths cross.",
       "But I know one thing.",
@@ -472,17 +518,17 @@ export const CHAPTER_CONTENT = {
 } as const;
 
 export const AUDIO_CONFIG = {
-  defaultVolume: 0.65,
-  crossfadeSeconds: 1.4,
-  attribution: "Orchestral scores by Scott Buckley (scottbuckley.com.au) · Licensed under CC BY 4.0",
+  defaultVolume: 0.7,
+  crossfadeSeconds: 1.8,
+  attribution: "",
   tracks: [
     {
       key: "opening",
-      label: "Aphelion (25s Climax)",
-      inspiration: "Interstellar — Cosmic Overture",
-      src: "/audio/00-opening-cosmos.mp3",
-      clipStartSec: 215,
-      clipDurationSec: 25,
+      label: "Marvel Opening Theme",
+      inspiration: "Marvel Studios Fanfare — Opening Sequence",
+      src: "/audio/00-marvel-opening.mp3",
+      clipStartSec: 3,
+      clipDurationSec: 32,
       baseFreq: 65.41,
       chordRatios: [1, 1.5, 2, 3],
       pulseMode: "drone",
@@ -490,11 +536,11 @@ export const AUDIO_CONFIG = {
     },
     {
       key: "coincidence",
-      label: "Signal To Noise (25s Climax)",
-      inspiration: "Interstellar + Inception — Convergence",
-      src: "/audio/01-coincidence-orbit.mp3",
-      clipStartSec: 180,
-      clipDurationSec: 25,
+      label: "Interstellar Main Theme",
+      inspiration: "Hans Zimmer — Interstellar",
+      src: "/audio/01-interstellar-theme.mp3",
+      clipStartSec: 96,
+      clipDurationSec: 45,
       baseFreq: 73.42,
       chordRatios: [1, 1.5, 2.25, 3],
       pulseMode: "tick",
@@ -502,11 +548,11 @@ export const AUDIO_CONFIG = {
     },
     {
       key: "intelligence",
-      label: "Catalyst (25s Climax)",
-      inspiration: "Iron Man + Doctor Strange + Inception",
-      src: "/audio/02-intelligence-astral.mp3",
-      clipStartSec: 142,
-      clipDurationSec: 25,
+      label: "Iron Man 3 Theme",
+      inspiration: "Brian Tyler — Rise of Iron Man",
+      src: "/audio/02-ironman3-theme.mp3",
+      clipStartSec: 50,
+      clipDurationSec: 45,
       baseFreq: 82.41,
       chordRatios: [1, 1.25, 1.5, 2.5],
       pulseMode: "shimmer",
@@ -514,11 +560,11 @@ export const AUDIO_CONFIG = {
     },
     {
       key: "guardian",
-      label: "The Long Dark (25s Climax)",
-      inspiration: "The Dark Knight — Silent Watch",
-      src: "/audio/03-guardian-night.mp3",
-      clipStartSec: 225,
-      clipDurationSec: 25,
+      label: "Batman Begins Theme",
+      inspiration: "Hans Zimmer — The Dark Knight Trilogy",
+      src: "/audio/03-batman-begins.mp3",
+      clipStartSec: 164,
+      clipDurationSec: 45,
       baseFreq: 55.0,
       chordRatios: [1, 1.5, 2, 2.4],
       pulseMode: "drone",
@@ -526,23 +572,35 @@ export const AUDIO_CONFIG = {
     },
     {
       key: "family",
-      label: "Solace (25s Climax)",
-      inspiration: "The Godfather + Captain America — Brotherhood",
-      src: "/audio/04-family-honor.mp3",
-      clipStartSec: 182,
-      clipDurationSec: 25,
+      label: "The Godfather Theme",
+      inspiration: "Nino Rota — The Godfather",
+      src: "/audio/04-godfather-theme.mp3",
+      clipStartSec: 81,
+      clipDurationSec: 45,
       baseFreq: 65.41,
       chordRatios: [1, 1.25, 1.5, 1.875],
       pulseMode: "warm",
       tempoBpm: 58,
     },
     {
+      key: "captain",
+      label: "Captain America Theme",
+      inspiration: "Alan Silvestri — The First Avenger",
+      src: "/audio/04b-captain-america.mp3",
+      clipStartSec: 13,
+      clipDurationSec: 45,
+      baseFreq: 69.3,
+      chordRatios: [1, 1.25, 1.5, 2],
+      pulseMode: "warm",
+      tempoBpm: 74,
+    },
+    {
       key: "destiny",
-      label: "Sentinel — Vocal Epic (25s Climax)",
-      inspiration: "Dune — Desert Chant & Horizon",
-      src: "/audio/05-destiny-desert.mp3",
-      clipStartSec: 112,
-      clipDurationSec: 25,
+      label: "Dune Desert Chant",
+      inspiration: "Hans Zimmer — Dune War Chant",
+      src: "/audio/05-dune-chant.mp3",
+      clipStartSec: 92,
+      clipDurationSec: 45,
       baseFreq: 58.27,
       chordRatios: [1, 1.5, 2, 2.667],
       pulseMode: "wind",
@@ -550,23 +608,35 @@ export const AUDIO_CONFIG = {
     },
     {
       key: "constant",
-      label: "Amberlight (25s Climax)",
-      inspiration: "The Prestige + Shawshank + Black Panther",
-      src: "/audio/06-constant-time.mp3",
-      clipStartSec: 145,
-      clipDurationSec: 25,
+      label: "The Prestige Theme",
+      inspiration: "David Julyan — The Prestige",
+      src: "/audio/06-prestige-theme.mp3",
+      clipStartSec: 31,
+      clipDurationSec: 45,
       baseFreq: 69.3,
       chordRatios: [1, 1.25, 1.5, 2.25],
       pulseMode: "percussion",
       tempoBpm: 62,
     },
     {
+      key: "rhythm",
+      label: "Young, Wild & Free",
+      inspiration: "Snoop Dogg, Wiz Khalifa & Bruno Mars",
+      src: "/audio/06b-young-wild-free.mp3",
+      clipStartSec: 170,
+      clipDurationSec: 45,
+      baseFreq: 77.78,
+      chordRatios: [1, 1.2, 1.5, 1.8],
+      pulseMode: "percussion",
+      tempoBpm: 92,
+    },
+    {
       key: "journey",
-      label: "Echoes Of Home (25s Climax)",
-      inspiration: "Mountains + Interstellar + New Horizons",
-      src: "/audio/07-journey-peaks.mp3",
-      clipStartSec: 150,
-      clipDurationSec: 25,
+      label: "Pahadi — Folk Song",
+      inspiration: "Nupur Pant — Mountains Horizon",
+      src: "/audio/07-pahadi-mountains.mp3",
+      clipStartSec: 206,
+      clipDurationSec: 45,
       baseFreq: 73.42,
       chordRatios: [1, 1.25, 1.5, 2],
       pulseMode: "warm",
@@ -574,11 +644,23 @@ export const AUDIO_CONFIG = {
     },
     {
       key: "finale",
-      label: "Chasing Daylight (25s Climax)",
-      inspiration: "Beyond Timelines — Resolution",
-      src: "/audio/08-finale-timelines.mp3",
-      clipStartSec: 140,
-      clipDurationSec: 25,
+      label: "Tere Jaisa Yaar Kahan",
+      inspiration: "Kishore Kumar — Yaarana",
+      src: "/audio/08-tere-jaisa-yaar.mp3",
+      clipStartSec: 109,
+      clipDurationSec: 45,
+      baseFreq: 65.41,
+      chordRatios: [1, 1.25, 1.5, 2, 2.5],
+      pulseMode: "warm",
+      tempoBpm: 52,
+    },
+    {
+      key: "finale-perfect",
+      label: "Perfect",
+      inspiration: "Ed Sheeran — Dedicated Song",
+      src: "/audio/08-perfect.mp3",
+      clipStartSec: 215,
+      clipDurationSec: 45,
       baseFreq: 65.41,
       chordRatios: [1, 1.25, 1.5, 2, 2.5],
       pulseMode: "warm",

@@ -92,10 +92,8 @@ export function MountainHorizon({ visible }: MountainHorizonProps) {
     );
   });
 
-  if (!visible) return null;
-
   return (
-    <group ref={groupRef} position={[0, -2.5, -7.2]}>
+    <group ref={groupRef} position={[0, -2.5, -7.2]} visible={visible}>
       <mesh rotation={[-Math.PI / 2.22, 0, 0]}>
         <planeGeometry args={[28, 18, 96, 64]} />
         <shaderMaterial

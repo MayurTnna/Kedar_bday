@@ -40,10 +40,8 @@ export function FamilySanctuary({
     }
   });
 
-  if (!visible) return null;
-
   return (
-    <group>
+    <group visible={visible}>
       {/* Godfather warm chiaroscuro gold lighting */}
       <pointLight position={[0, 2.5, -2.5]} intensity={3.2} color="#f59e0b" />
       <pointLight position={[-3.5, -1.5, -3]} intensity={1.2} color="#3b82f6" />

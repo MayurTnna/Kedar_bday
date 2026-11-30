@@ -6,9 +6,11 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CHAPTERS, type ChapterId } from "@/config/experience";
+import { COUNTDOWN_SETTINGS, COUNTDOWN_TARGET_ISO } from "@/config/countdown";
 import { audioEngine } from "@/lib/audioEngine";
 import { PreloaderOverlay } from "@/components/cinematic/PreloaderOverlay";
 import { CinematicCursor } from "@/components/cinematic/CinematicCursor";
+import { DoomsdayCountdownScreen } from "@/components/cinematic/DoomsdayCountdownScreen";
 import { ChapterProgressNav } from "@/components/cinematic/ChapterProgressNav";
 import { MovieBackdropStage } from "@/components/cinematic/MovieBackdropStage";
 import { AudioController } from "@/components/audio/AudioController";
@@ -19,6 +21,7 @@ import { GuardianSection } from "@/components/sections/GuardianSection";
 import { FamilySection } from "@/components/sections/FamilySection";
 import { DestinySection } from "@/components/sections/DestinySection";
 import { ConstantSection } from "@/components/sections/ConstantSection";
+import { RhythmSection } from "@/components/sections/RhythmSection";
 import { JourneySection } from "@/components/sections/JourneySection";
 import { FinaleSection } from "@/components/sections/FinaleSection";
 
@@ -33,6 +36,37 @@ const CinematicUniverseCanvas = dynamic(
 gsap.registerPlugin(ScrollTrigger);
 
 export function CinematicExperience() {
+  const [phase, setPhase] = useState<"checking" | "countdown" | "experience">(
+    "checking"
+  );
+
+  useEffect(() => {
+    const targetMs = new Date(COUNTDOWN_TARGET_ISO).getTime();
+    const shouldGate =
+      COUNTDOWN_SETTINGS.enabled &&
+      !Number.isNaN(targetMs) &&
+      Date.now() < targetMs;
+
+    setPhase(shouldGate ? "countdown" : "experience");
+  }, []);
+
+  if (phase === "checking") {
+    return <div className="fixed inset-0 bg-[#020403]" />;
+  }
+
+  if (phase === "countdown") {
+    return (
+      <>
+        <CinematicCursor />
+        <DoomsdayCountdownScreen onComplete={() => setPhase("experience")} />
+      </>
+    );
+  }
+
+  return <MainUniverseExperience />;
+}
+
+function MainUniverseExperience() {
   const [activeChapter, setActiveChapter] = useState<ChapterId>("opening");
   const [selectedMovieId, setSelectedMovieId] = useState<string | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -69,49 +103,43 @@ export function CinematicExperience() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? window.scrollY / docHeight : 0;
-      setScrollProgress(Math.max(0, Math.min(1, pct)));
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>("section[data-chapter]")
     );
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let best: IntersectionObserverEntry | null = null;
-        for (const entry of entries) {
-          if (
-            entry.isIntersecting &&
-            (!best || entry.intersectionRatio > best.intersectionRatio)
-          ) {
-            best = entry;
-          }
-        }
-        if (best) {
-          const id = best.target.getAttribute("data-chapter") as ChapterId | null;
-          if (id) {
-            setActiveChapter(id);
-          }
-        }
-      },
-      {
-        threshold: [0.22, 0.45, 0.65],
-        rootMargin: "-12% 0px -12% 0px",
-      }
-    );
+    const detectActiveChapter = () => {
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? window.scrollY / docHeight : 0;
+      setScrollProgress(Math.max(0, Math.min(1, pct)));
 
-    sections.forEach((sec) => observer.observe(sec));
+      const focusY = window.innerHeight * 0.45;
+      let closestId: ChapterId | null = null;
+      let closestDist = Infinity;
+
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= focusY && rect.bottom >= focusY) {
+          closestId = sec.getAttribute("data-chapter") as ChapterId | null;
+          break;
+        }
+        const centerDist = Math.abs((rect.top + rect.bottom) / 2 - focusY);
+        if (centerDist < closestDist) {
+          closestDist = centerDist;
+          closestId = sec.getAttribute("data-chapter") as ChapterId | null;
+        }
+      }
+
+      if (closestId) {
+        setActiveChapter((prev) => (prev === closestId ? prev : closestId));
+      }
+    };
+
+    window.addEventListener("scroll", detectActiveChapter, { passive: true });
+    detectActiveChapter();
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
+      window.removeEventListener("scroll", detectActiveChapter);
     };
   }, []);
 
@@ -122,6 +150,16 @@ export function CinematicExperience() {
       audioEngine.transitionTo(chapter.audioTrackKey);
     }
   }, [activeChapter]);
+
+  // Switch between Godfather & Captain America themes when selecting pills in Chapter 04
+  useEffect(() => {
+    if (activeChapter !== "family" || !selectedMovieId) return;
+    if (selectedMovieId === "captain-america") {
+      audioEngine.transitionTo("captain");
+    } else if (selectedMovieId === "godfather") {
+      audioEngine.transitionTo("family");
+    }
+  }, [activeChapter, selectedMovieId]);
 
   const scrollToChapter = useCallback((id: ChapterId) => {
     const el = document.getElementById(`chapter-${id}`);
@@ -207,6 +245,10 @@ export function CinematicExperience() {
           onSelectMovie={setSelectedMovieId}
         />
         <ConstantSection
+          selectedMovieId={selectedMovieId}
+          onSelectMovie={setSelectedMovieId}
+        />
+        <RhythmSection
           selectedMovieId={selectedMovieId}
           onSelectMovie={setSelectedMovieId}
         />

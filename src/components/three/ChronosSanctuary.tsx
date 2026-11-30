@@ -33,10 +33,8 @@ export function ChronosSanctuary({ visible }: ChronosSanctuaryProps) {
     }
   });
 
-  if (!visible) return null;
-
   return (
-    <group position={[0, 0, -5]}>
+    <group position={[0, 0, -5]} visible={visible}>
       {/* Shawshank-inspired warm golden light shaft breaking through darkness */}
       <mesh position={[0, 1.5, -1.2]} rotation={[0, 0, -0.18]}>
         <coneGeometry args={[3.2, 12, 32, 1, true]} />

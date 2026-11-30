@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Volume2, VolumeX, Disc3, ListMusic, X } from "lucide-react";
-import { AUDIO_CONFIG } from "@/config/experience";
+import { AUDIO_CONFIG, CHAPTERS } from "@/config/experience";
 import { useAudioState } from "@/hooks/useAudioState";
 
 export function AudioController() {
@@ -63,8 +63,16 @@ export function AudioController() {
 
           {/* Direct chapter score selector */}
           <div className="max-h-56 space-y-1 overflow-y-auto pr-1">
-            {AUDIO_CONFIG.tracks.map((item, idx) => {
+            {AUDIO_CONFIG.tracks.map((item) => {
               const isCurrent = item.key === activeChapter;
+              const chIdx =
+                CHAPTERS.find((c) => c.audioTrackKey === item.key)
+                  ?.indexLabel ??
+                (item.key === "captain"
+                  ? "04B"
+                  : item.key === "finale-perfect"
+                    ? "08B"
+                    : "··");
               return (
                 <button
                   key={item.key}
@@ -78,7 +86,7 @@ export function AudioController() {
                 >
                   <div className="min-w-0 pr-2">
                     <p className="truncate text-xs font-medium">
-                      0{idx} · {item.label}
+                      {chIdx} · {item.label}
                     </p>
                     <p className="truncate text-[10px] text-slate-400">
                       {item.inspiration}

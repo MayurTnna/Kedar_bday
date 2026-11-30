@@ -20,7 +20,7 @@ export function PreloaderOverlay() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.7, ease: "easeInOut" } }}
-          className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-[#020409] px-6 text-center"
+          className="pointer-events-none fixed inset-0 z-[80] flex flex-col items-center justify-center bg-[#020409] px-6 text-center"
         >
           <motion.p
             initial={{ opacity: 0, letterSpacing: "0.45em" }}

@@ -99,10 +99,8 @@ export function SingularityScene({ visible, mode }: SingularitySceneProps) {
     }
   });
 
-  if (!visible) return null;
-
   return (
-    <group ref={groupRef} position={[0, 0, -4.5]}>
+    <group ref={groupRef} position={[0, 0, -4.5]} visible={visible}>
       {/* Event horizon core */}
       <mesh>
         <sphereGeometry args={[1.05, 48, 48]} />

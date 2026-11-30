@@ -102,10 +102,8 @@ export function ArrakisDunes({ visible, particleScale }: ArrakisDunesProps) {
     }
   });
 
-  if (!visible) return null;
-
   return (
-    <group>
+    <group visible={visible}>
       {/* Distant volumetric solar disc */}
       <mesh position={[0, 2.4, -15]}>
         <circleGeometry args={[3.1, 48]} />

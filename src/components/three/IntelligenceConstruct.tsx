@@ -105,10 +105,8 @@ export function IntelligenceConstruct({ visible }: IntelligenceConstructProps) {
     }
   });
 
-  if (!visible) return null;
-
   return (
-    <group ref={rootRef} position={[0, 0, -4.2]}>
+    <group ref={rootRef} position={[0, 0, -4.2]} visible={visible}>
       {/* Doctor Strange geometric mandala shader */}
       <mesh position={[0, 0, -0.6]}>
         <planeGeometry args={[6.4, 6.4]} />

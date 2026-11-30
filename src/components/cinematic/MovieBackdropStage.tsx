@@ -73,6 +73,12 @@ function MovieTitlePlate({ movie }: { movie: MovieInspiration }) {
             {movie.title}
           </p>
         );
+      case "rapjazz":
+        return (
+          <p className="font-display-cinema bg-gradient-to-r from-emerald-300 via-amber-200 to-emerald-200 bg-clip-text text-lg font-semibold tracking-[0.24em] text-transparent uppercase sm:text-2xl md:text-[28px]">
+            {movie.title}
+          </p>
+        );
       default:
         return (
           <p className="font-display-cinema text-lg font-semibold tracking-[0.22em] text-slate-100/85 uppercase sm:text-2xl md:text-[28px]">
@@ -147,27 +153,30 @@ export function MovieBackdropStage({
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
+        className="pointer-events-none fixed inset-0 z-[1] overflow-hidden transition-colors duration-[1400ms] ease-out"
         style={{ backgroundColor: chapterMeta.bgTone }}
       >
         <AnimatePresence mode="sync">
           {activeMovie && (
             <motion.div
               key={activeMovie.id}
-              initial={{ opacity: 0, scale: 1.06 }}
+              initial={{ opacity: 0, scale: 1.04 }}
               animate={{
                 opacity: activeChapter === "opening" ? 0.42 : 0.56,
                 scale: 1.0,
               }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 1.4, ease: "easeInOut" }}
+              transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0"
             >
-              {/* Use standard img so local jpg + svg render smoothly without extra loader artifacts */}
               <img
                 src={activeMovie.sceneImage}
                 alt=""
-                className="h-full w-full object-cover object-center"
+                className={
+                  activeMovie.id === "godfather"
+                    ? "h-full w-full object-contain object-right pr-4 sm:pr-12 opacity-90"
+                    : "h-full w-full object-cover object-center"
+                }
               />
               {/* Atmospheric readability gradient so foreground storytelling stays sharp */}
               <div className="absolute inset-0 bg-gradient-to-r from-[#03050a]/88 via-[#03050a]/55 to-[#03050a]/40" />
@@ -177,9 +186,11 @@ export function MovieBackdropStage({
         </AnimatePresence>
       </div>
 
-      {/* Original-style Movie Title & Character Plate */}
+      {/* Original-style Movie Title & Character Plate (only shown on wide opening viewport to avoid content collision) */}
       <AnimatePresence mode="wait">
-        {activeMovie && <MovieTitlePlate movie={activeMovie} />}
+        {activeMovie && activeChapter === "opening" && (
+          <MovieTitlePlate movie={activeMovie} />
+        )}
       </AnimatePresence>
     </>
   );

@@ -78,10 +78,8 @@ export function GuardianSkyline({
     }
   });
 
-  if (!visible) return null;
-
   return (
-    <group>
+    <group visible={visible}>
       {/* Atmospheric night lights */}
       <pointLight position={[0, 4.5, -5]} intensity={1.8} color="#cbd5e1" />
       <directionalLight

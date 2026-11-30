@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ChapterId } from "@/config/experience";
@@ -42,6 +42,7 @@ function CameraRig({
       family: [0.15, 0, 4.5],
       destiny: [0, 0.4, 4.6],
       constant: [-0.15, 0.1, 4.3],
+      rhythm: [0.22, 0.12, 4.65],
       journey: [0, 0.55, 4.9],
       finale: [0, 0.25, 5.4],
     };
@@ -56,11 +57,25 @@ function CameraRig({
       cy + pointerY + floatY - scrollProgress * 0.15,
       cz
     );
-    state.camera.position.lerp(targetPos, Math.min(1, delta * 2.2));
+    const smoothing = 1 - Math.exp(-2.8 * Math.min(delta, 0.05));
+    state.camera.position.lerp(targetPos, smoothing);
     state.camera.lookAt(0, 0, -4.5);
   });
 
   return null;
+}
+
+function FogController({ bgTone }: { bgTone: string }) {
+  const fogRef = useRef<THREE.FogExp2>(null);
+  const targetColor = useMemo(() => new THREE.Color(bgTone), [bgTone]);
+
+  useFrame((_, delta) => {
+    if (fogRef.current) {
+      fogRef.current.color.lerp(targetColor, Math.min(1, delta * 2.0));
+    }
+  });
+
+  return <fogExp2 ref={fogRef} attach="fog" args={[bgTone, 0.03]} />;
 }
 
 export function CinematicUniverseCanvas({
@@ -103,7 +118,7 @@ export function CinematicUniverseCanvas({
             alpha: true,
           }}
         >
-          <fogExp2 attach="fog" args={[chapterConfig.bgTone, 0.032]} />
+          <FogController bgTone={chapterConfig.bgTone} />
 
           <ambientLight intensity={0.45} />
           <CameraRig

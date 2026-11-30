@@ -25,7 +25,7 @@ export function JourneySection() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.9 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl space-y-6"
         >
           <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-blue-300/85">
@@ -45,7 +45,6 @@ export function JourneySection() {
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
           className="relative mx-auto overflow-hidden border border-amber-200/20 bg-[#04070d] shadow-[0_32px_100px_rgba(0,0,0,0.85)]"
         >
-          {/* Subtle top/bottom letterbox framing & warm rim light */}
           <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/11] lg:aspect-[16/10]">
             <motion.div
               style={{ y: imageY, scale: imageScale }}
@@ -82,12 +81,12 @@ export function JourneySection() {
           </div>
         </motion.div>
 
-        {/* France & Future Horizon Narrative */}
+        {/* France & Deep Personal Brotherhood Reflections */}
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.95 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-3xl space-y-8 pt-2"
         >
           <p className="font-serif-cinema text-2xl font-light leading-relaxed text-amber-100 sm:text-3xl">
@@ -97,6 +96,18 @@ export function JourneySection() {
           <p className="font-serif-cinema text-xl leading-relaxed text-slate-300 sm:text-2xl">
             {FRANCE_JOURNEY_CONFIG.wishingLine}
           </p>
+
+          <div className="space-y-5 border border-amber-300/20 bg-[#050912]/75 p-6 backdrop-blur-md sm:p-8">
+            <p className="font-serif-cinema text-xl leading-relaxed text-slate-100 sm:text-2xl">
+              {FRANCE_JOURNEY_CONFIG.neverImaginedLine}
+            </p>
+            <p className="font-serif-cinema text-xl italic leading-relaxed text-amber-200 sm:text-2xl">
+              {FRANCE_JOURNEY_CONFIG.winAndWishesLine}
+            </p>
+            <p className="font-serif-cinema text-lg tracking-wide text-blue-200 sm:text-xl">
+              {FRANCE_JOURNEY_CONFIG.endlessThanksLine}
+            </p>
+          </div>
 
           <p className="font-serif-cinema whitespace-pre-line text-2xl font-normal leading-relaxed text-white sm:text-3xl">
             {FRANCE_JOURNEY_CONFIG.exploreLine}
@@ -112,4 +123,3 @@ export function JourneySection() {
     </ChapterShell>
   );
 }
-

@@ -80,6 +80,14 @@ class CinematicAudioEngine {
     }
   }
 
+  public preload(chapter: AudioChapterKey) {
+    if (typeof window === "undefined") return;
+    const deck = this.ensureDeck(chapter);
+    if (deck && deck.el.readyState >= 1 && !deck.seekApplied) {
+      this.seekToHighlight(deck);
+    }
+  }
+
   private ensureDeck(key: AudioChapterKey): DeckState | null {
     if (typeof window === "undefined") return null;
 
@@ -168,8 +176,9 @@ class CinematicAudioEngine {
           } else {
             const elapsed = pos - start;
             const remaining = end - pos;
-            if (elapsed < 1.2) {
-              clipEdgeGain = Math.max(0.05, elapsed / 1.2);
+            const fadeInSec = deck.cfg.key === "opening" ? 0.12 : 1.2;
+            if (elapsed < fadeInSec) {
+              clipEdgeGain = Math.max(0.2, elapsed / fadeInSec);
             } else if (remaining < 1.4) {
               clipEdgeGain = Math.max(0.05, remaining / 1.4);
             }
@@ -178,9 +187,12 @@ class CinematicAudioEngine {
           anyActive = true;
         }
 
+        const smoothWeight = Math.sin((deck.fadeWeight * Math.PI) / 2);
+        // Marvel opening MP3 is mastered quieter (~0.02 RMS), boost to full clarity
+        const trackGain = deck.cfg.key === "opening" ? 1.0 : masterVol;
         const effectiveVol = Math.max(
           0,
-          Math.min(1, deck.fadeWeight * clipEdgeGain * masterVol)
+          Math.min(1, smoothWeight * clipEdgeGain * (this.isMuted || !this.isUnlocked ? 0 : trackGain))
         );
         deck.el.volume = effectiveVol;
 
@@ -216,7 +228,7 @@ class CinematicAudioEngine {
     const deck = this.ensureDeck(chapter);
     if (deck) {
       deck.fadeWeight = 1;
-      deck.el.volume = this.volume;
+      deck.el.volume = chapter === "opening" ? 1.0 : this.volume;
       this.seekToHighlight(deck);
       // Invoke play synchronously inside click gesture stack
       const playPromise = deck.el.play();

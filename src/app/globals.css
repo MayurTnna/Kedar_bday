@@ -13,6 +13,7 @@
   --font-display: "Cinzel";
   --font-serif: "Cormorant Garamond";
   --font-sans: "Plus Jakarta Sans";
+  --font-script: "Caveat";
 }
 
 * {
@@ -50,6 +51,14 @@ body {
 
 .font-sans-cinema {
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-script-cinema {
+  font-family: var(--font-script), cursive;
+}
+
+.font-doomsday {
+  font-family: "Montserrat", system-ui, sans-serif;
 }
 
 /* Subtle film grain overlay */

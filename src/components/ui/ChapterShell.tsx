@@ -24,6 +24,8 @@ export function ChapterShell({
 }: ChapterShellProps) {
   const chapter = CHAPTERS.find((c) => c.id === id) ?? CHAPTERS[0];
   const chapterMovies = MOVIE_INSPIRATIONS.filter((m) => m.chapterId === id);
+  const featuredMovie =
+    chapterMovies.find((m) => m.id === selectedMovieId) ?? chapterMovies[0];
 
   return (
     <section
@@ -33,7 +35,7 @@ export function ChapterShell({
     >
       <div className="mx-auto max-w-4xl">
         {/* Chapter header marker + interactive film theme switcher */}
-        <div className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3">
           <span
             className="font-mono text-xs tracking-[0.28em] uppercase"
             style={{ color: chapter.accentColor }}
@@ -48,7 +50,7 @@ export function ChapterShell({
           <div className="ml-auto flex flex-wrap gap-2">
             {chapterMovies.length > 0
               ? chapterMovies.map((m) => {
-                  const isSelected = selectedMovieId === m.id;
+                  const isSelected = featuredMovie?.id === m.id;
                   return (
                     <button
                       key={m.id}
@@ -74,6 +76,23 @@ export function ChapterShell({
                 ))}
           </div>
         </div>
+
+        {/* Inline non-overlapping Movie Title & Character Archetype Banner */}
+        {featuredMovie && (
+          <div className="mb-10 flex flex-wrap items-baseline justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-amber-300/85">
+                Archetype // {featuredMovie.character}
+              </span>
+              <h3 className="font-display-cinema mt-1 text-lg tracking-[0.26em] text-slate-100/90 uppercase sm:text-xl">
+                {featuredMovie.title}
+              </h3>
+            </div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
+              {featuredMovie.qualities.join(" · ")}
+            </p>
+          </div>
+        )}
 
         {children}
       </div>
