@@ -8,7 +8,7 @@
  * Example for testing 1 minute from now: "2026-11-30T21:25:00+05:30"
  * Production birthday midnight:          "2026-12-03T00:00:00+05:30"
  */
-export const COUNTDOWN_TARGET_ISO = "2026-11-30T22:17:00+05:30";
+export const COUNTDOWN_TARGET_ISO = "2026-12-03T00:00:00+05:30";
 
 export const COUNTDOWN_SETTINGS = {
   /** Set to false if you ever want to bypass the countdown completely */
